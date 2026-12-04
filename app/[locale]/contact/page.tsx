@@ -22,7 +22,7 @@ const monasteries = [
     lon: -1.45,
     lat: 49.42,
     phone: '+33 233216320',
-    email: '',
+    email: 'congregation@mmpostel.com',
   },
   {
     name: 'Congregatie van de Zusters van Julie Postel',
@@ -163,7 +163,7 @@ export default function ContactPage() {
                   {intl.formatMessage({ id: 'pages.contact.email', defaultMessage: 'Email' })}
                 </h3>
                 <p className="mt-1 text-base leading-relaxed text-muted-foreground">
-                  congregation.mmpostel@wanadoo.fr
+                  congregation@mmpostel.com
                 </p>
               </div>
             </div>

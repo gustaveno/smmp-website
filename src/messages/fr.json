@@ -6,7 +6,7 @@
     },
     "navigation": {
       "home": "Accueil",
-      "about": "À propos de nous",
+      "about": "Qui sommes-nous",
       "charisma": "Charisme",
       "history": "Histoire",
       "identity": "Vision et Mission",
@@ -129,7 +129,7 @@
       "paragraph2": "Ce que je veux dire, c'est que les sœurs ont été appelées à…",
       "point1Title": "Aimer Dieu",
       "point1Desc": "Aimer Dieu sans limite et faire de son mieux pour que Lui soit aimé.",
-      "point2Title": "Pour Glorifier Dieu",
+      "point2Title": "Glorifier Dieu",
       "point2Desc": "Vivre pour glorifier Dieu encore plus.",
       "point3Title": "Vivre en Christ",
       "point3Desc": "Notre effort continu rend nos vies véritablement vécues par Jésus.",
@@ -155,7 +155,7 @@
         },
         "godmother": {
           "title": "Devenant Mère Baptismale",
-          "description": "À l'âge de 12 ans, elle a été sollicitée pour être la marraine de plusieurs bébés lors de leur baptême."
+          "description": "Demandée pour être marraine pour le baptême des enfants à l'âge de 12 ans."
         },
         "valognesStudy": {
           "title": "Études à Valognes",
@@ -319,11 +319,11 @@
         "01": {
           "title": "PRÉ-POSTULAT",
           "duration": "1 an",
-          "description": "Une jeune fille intéressée par la vie religieuse et désirant devenir sœur peut être motivée par diverses raisons : rêves d'enfance, admiration pour la figure d'une sœur, fascination pour ses « attributs » (voile, crucifix), etc. À ce stade, son intérêt évolue vers une curiosité et un désir d'apprendre à connaître la vie quotidienne des sœurs (prières quotidiennes, œuvres apostoliques, vie fraternelle, etc.). Les candidates font une expérience d'immersion (« live-in ») au sein de plusieurs communautés pour découvrir le rythme de vie des sœurs. Les candidates suivent une période d'aspirantat d'un an. Elles portent des vêtements ordinaires (jupe et chemisier) et reçoivent un badge d'identification à l'effigie de la Fondatrice, Sainte Marie-Madeleine Postel."
+          "description": "Une jeune fille intéressée par la vie religieuse et désirant devenir sœur peut être motivée par diverses raisons : rêves d'enfance, admiration pour la figure d'une sœur, fascination pour ses « attributs » (voile, crucifix), etc. À ce stade, son intérêt évolue vers une curiosité et un désir d'apprendre à connaître la vie quotidienne des sœurs (prières quotidiennes, œuvres apostoliques, vie fraternelle, etc.). Les candidates font une expérience d'immersion (« live-in ») au sein de plusieurs communautés pour découvrir le rythme de vie des sœurs. Elles portent des vêtements ordinaires (jupe et chemisier) et reçoivent un badge d'identification à l'effigie de la Fondatrice, Sainte Marie-Madeleine Postel."
         },
         "02": {
           "title": "POSTULAT",
-          "duration": "6 mois",
+          "duration": "6 mois - 1 an",
           "description": "La curiosité amène l'aspirante à faire le pas pour « FAIRE CONNAISSANCE » plus profondément avec la Congrégation. À cette étape, la candidate commence à découvrir l'esprit qui anime les sœurs à choisir cette Congrégation, son histoire ainsi que la vision de ses fondateurs. Le postulat dure 6 mois. Les postulantes portent la croix/médaille de postulat de la Congrégation."
         },
         "03": {

@@ -15,18 +15,12 @@ type SanityEvent = {
 }
 
 // Letakkan di luar komponen
-function getQuoteSizeClass(text: string): string {
-  const length = text.trim().length;
-  if (length <= 200) {
-    // Sedang
-    return "text-xl sm:text-3xl lg:text-4xl leading-[1.3]";
-  }
-  if (length <= 320) {
-    // Panjang
-    return "text-lg sm:text-2xl lg:text-3xl leading-[1.35]";
-  }
-  // Sangat panjang
-  return "text-md sm:text-xl lg:text-2xl leading-[1.45]";
+function getQuoteSizeClass(text: string) {
+  const len = text.length
+  if (len < 80)  return 'text-2xl sm:text-3xl lg:text-4xl'
+  if (len < 160) return 'text-xl sm:text-2xl lg:text-3xl'
+  if (len < 280) return 'text-lg sm:text-xl lg:text-2xl'
+  return 'text-xl sm:text-3xl lg:text-4xl'
 }
 
 const AUTOPLAY_MS = 8000 // samakan dengan durasi `animate-progress-fill` di CSS
@@ -212,10 +206,6 @@ export default function QuotesPage() {
                       loading={index === current ? 'eager' : 'lazy'}
                     />
                   )}
-                  <div className="absolute inset-0 animate-kenburns" style={{ pointerEvents: 'none' }}>
-                    {/* <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/85" /> */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30" />
-                  </div>
                 </div>
               )
             })}
@@ -229,6 +219,12 @@ export default function QuotesPage() {
                 "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
             }}
           />
+          {/* Dark tint + vignette so the text always has contrast */}
+          <div className="pointer-events-none absolute inset-0 z-[2]">
+           <div className="absolute inset-0 bg-black/25" />
+<div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.1)_65%,transparent_100%)]" />
+          </div>
 
           {/* Main quote content */}
           <div className="relative z-20 flex h-full flex-col items-center justify-center px-6 pb-28 pt-20 sm:px-12 lg:px-20">
@@ -238,20 +234,20 @@ export default function QuotesPage() {
             >
               {activeQuote.theme && (
                 <div className="animate-theme-rise mb-6 flex shrink-0 items-center justify-center gap-4">
-                  <span className="h-px w-6 bg-white/40" />
+                  <span className="h-px w-6 bg-white/60" />
                   <span
-                    className="font-sans text-[10px] font-light uppercase tracking-[0.4em] text-white/60 sm:text-xs"
+                    className="font-sans text-[11px] font-medium uppercase tracking-[0.4em] text-white/80 sm:text-sm"
                     style={{ fontFamily: 'var(--font-inter)' }}
                   >
                     {activeQuote.theme}
                   </span>
-                  <span className="h-px w-6 bg-white/40" />
+                  <span className="h-px w-6 bg-white/60" />
                 </div>
               )}
 
               <div className="animate-quote-rise mb-4 flex shrink-0 justify-center">
                 <QuoteIcon
-                  className="h-10 w-10 fill-white/20 text-white/25 sm:h-12 sm:w-12"
+                  className="h-10 w-10 fill-white/30 text-white/40 sm:h-12 sm:w-12"
                   strokeWidth={1}
                 />
               </div>
@@ -259,20 +255,26 @@ export default function QuotesPage() {
               {/* Area teks: bisa scroll sebagai pengaman jika masih terlalu panjang */}
               <div className="min-h-0 w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <blockquote
-                  className={`animate-quote-rise text-balance break-words font-serif font-light tracking-tight text-white ${getQuoteSizeClass(activeQuote.text)}`}
-                  style={{ fontFamily: 'var(--font-cormorant)' }}
+                  className={`animate-quote-rise text-balance break-words font-serif font-semibold leading-[1.2] tracking-tight text-white ${getQuoteSizeClass(activeQuote.text)}`}
+                  style={{
+                    fontFamily: 'var(--font-cormorant)',
+                    textShadow: '0 2px 24px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)',
+                  }}
                 >
                   {activeQuote.text}
                 </blockquote>
               </div>
 
-              <div className="animate-line-draw mx-auto my-8 h-px w-16 shrink-0 overflow-hidden bg-white/40" />
+              <div className="animate-line-draw mx-auto my-8 h-px w-20 shrink-0 overflow-hidden bg-white/60" />
 
               <div className="animate-author-rise shrink-0">
                 {activeQuote.author && (
                   <p
-                    className="font-serif text-lg italic text-white/95 sm:text-xl"
-                    style={{ fontFamily: 'var(--font-cormorant)' }}
+                    className="font-serif text-xl font-medium italic text-white sm:text-2xl"
+                    style={{
+                      fontFamily: 'var(--font-cormorant)',
+                      textShadow: '0 1px 12px rgba(0,0,0,0.6)',
+                    }}
                   >
                     {activeQuote.author}
                   </p>
@@ -307,16 +309,14 @@ export default function QuotesPage() {
             >
               <div aria-hidden="true" />
               <div className="flex justify-center">
-                <button onClick={() => setIsPaused((p) => !p)} className="text-[12px] font-light uppercase tracking-[0.25em] text-white/60 ' +
-  'transition-colors duration-300 hover:text-white sm:text-xs sm:tracking-[0.3em]">
+                <button onClick={() => setIsPaused((p) => !p)} className="text-[12px] font-light uppercase tracking-[0.25em] text-white/70 transition-colors duration-300 hover:text-white sm:text-xs sm:tracking-[0.3em]">
                   {isPaused ? 'Play' : 'Pause'}
                 </button>
               </div>
               <div className="flex justify-end">
                 <button
                   onClick={() => setShowIndex(true)}
-                  className="group flex items-center gap-2 text-[12px] font-light uppercase tracking-[0.25em] text-white/60 ' +
-  'transition-colors duration-300 hover:text-white sm:text-xs sm:tracking-[0.3em]"
+                  className="group flex items-center gap-2 text-[12px] font-light uppercase tracking-[0.25em] text-white/70 transition-colors duration-300 hover:text-white sm:text-xs sm:tracking-[0.3em]"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-white/40 transition-colors duration-300 group-hover:bg-white/70" />
                   {intl.formatMessage({ id: 'pages.quotes.viewAll', defaultMessage: 'View All' })}

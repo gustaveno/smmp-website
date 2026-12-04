@@ -155,7 +155,7 @@
         },
         "godmother": {
           "title": "Menjadi Ibu Baptis",
-          "description": "Diminta menjadi ibu baptis untuk pembaptisan beberapa bayi pada usia 12 tahun."
+          "description": "Diminta menjadi ibu baptis untuk pembaptisan anak-anak pada usia 12 tahun."
         },
         "valognesStudy": {
           "title": "Pendidikan di Valognes",
@@ -319,11 +319,11 @@
         "01": {
           "title": "PRA POSTULAT",
           "duration": "1 tahun",
-          "description": "Seorang gadis yang tertarik dan ingin menjadi seorang suster dapat dilatar-belakangi oleh berbagai alasan dan motivasi baik itu cita-cita masa kecil, kekaguman pada figur suster, kekaguman pada “atribut-atribut” seorang suster (jubah, kalung salib) dan lain-lain. Pada tahap ini ketertarikan seorang simpatisan tersebut berkembang menjadi rasa ingin tahu dan ingin kenal, rasa penasaran tentang kehidupan para suster sehari-hari (kegiatan doa harian, kegiatan karya, persaudaraan,dst). Calon “live-in” di beberapa komunitas sambil mengenal dan melihat kehidupan para suster, serta ritme hidupnya. Para calon akan menjalani masa aspiran selama 1 tahun. Mereka mengenakan pakaian biasa (rok dan kemeja) dan diberi tanda pengenal berupa bros Ibu Pendiri St. Maria Magdalena Postel."
+          "description": "Seorang gadis yang tertarik dan ingin menjadi seorang suster dapat dilatar-belakangi oleh berbagai alasan dan motivasi baik itu cita-cita masa kecil, kekaguman pada figur suster, kekaguman pada “atribut-atribut” seorang suster (jubah, kalung salib) dan lain-lain. Pada tahap ini ketertarikan seorang simpatisan tersebut berkembang menjadi rasa ingin tahu dan ingin kenal, rasa penasaran tentang kehidupan para suster sehari-hari (kegiatan doa harian, kegiatan karya, persaudaraan,dst). Calon “live-in” di beberapa komunitas sambil mengenal dan melihat kehidupan para suster, serta ritme hidupnya. Mereka mengenakan pakaian biasa (rok dan kemeja) dan diberi tanda pengenal berupa bros Ibu Pendiri St. Maria Magdalena Postel."
         },
         "02": {
           "title": "POSTULAT",
-          "duration": "6 bulan",
+          "duration": "6 bulan - 1 tahun",
           "description": "Rasa penasaran akan membawa aspiran berani untuk “KENALAN” lebih lanjut dengan kongregasi. Pada tahap ini calon mulai mencari tahu semangat apa yang mendorong  para suster memilih kongregasi ini? Bagaimana sejarah kongregasi ini dan apa cita-cita para pendiri kongregasi ini? Masa postulant adalah 6 bulan. Mereka mengenakan kalung postulan kongregasi."
         },
         "03": {

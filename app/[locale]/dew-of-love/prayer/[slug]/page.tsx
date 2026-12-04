@@ -134,18 +134,11 @@ export default function PrayersDetailPage() {
               <h1 className="text-balance font-serif text-3xl font-normal uppercase leading-tight tracking-wide text-foreground sm:text-4xl md:text-5xl">
                 {title}
               </h1>
-
-              {item.publishedAt && (
-                <p className="mt-4 inline-flex items-center justify-center gap-2 text-sm font-medium text-muted-foreground">
-                  <Clock3 className="size-4" aria-hidden="true" />
-                  {formatDate(item.publishedAt)}
-                </p>
-              )}
             </header>
 
             {/* Isi artikel: kolom sempit, paragraf pertama pakai drop cap, kutipan sebagai pull quote */}
             <div
-              className="mx-auto mt-10 max-w-2xl space-y-5 font-serif text-base leading-8 text-foreground"
+              className="mx-auto mt-10 max-w-2xl space-y-5 font-serif text-2xl leading-8 text-foreground"
             >
               {blocks.length > 0 ? (
                 <PortableText value={blocks} components={portableTextComponents} />

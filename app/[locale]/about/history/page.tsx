@@ -268,7 +268,7 @@ export default function HistoryPage() {
 
                   {/* Milestone text */}
                   <div className="ml-14 flex flex-col justify-center py-5 md:ml-0 md:w-1/2 md:px-12 md:py-8">
-                    <span className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <span className="mb-3 text-lg font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                       {yearLabel}
                     </span>
                     <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">

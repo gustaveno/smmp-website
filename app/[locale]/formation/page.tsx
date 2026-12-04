@@ -73,7 +73,7 @@ export default function FormatioPage() {
               <article key={stage.id} className="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-border/60 bg-background px-6 py-5 shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foreground/30 hover:shadow-xl sm:gap-6 sm:px-7 sm:py-6">
                 <span className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-secondary/50 via-secondary/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <span className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-foreground transition-transform duration-500 ease-out group-hover:scale-y-100" />
-                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-background font-serif text-lg font-medium tracking-tight text-foreground transition-all duration-500 ease-out group-hover:border-foreground group-hover:bg-foreground group-hover:text-background sm:h-14 sm:w-14 sm:text-xl">
+                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-background font-serif text-xl font-medium tracking-tight text-foreground transition-all duration-500 ease-out group-hover:border-foreground group-hover:bg-foreground group-hover:text-background sm:h-14 sm:w-14 sm:text-xl">
                   {stage.id}
                 </span>
                 <h3 className="min-w-0 flex-1 text-lg font-semibold tracking-tight sm:text-xl md:text-2xl">
@@ -143,7 +143,7 @@ export default function FormatioPage() {
                 return (
                   <div key={stage.id} className="relative pl-14 sm:pl-20">
                     {/* Dot on the spine */}
-                    <div className="absolute left-4 top-6 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border-2 border-foreground bg-background text-xs font-bold text-foreground sm:left-6 sm:h-11 sm:w-11 sm:text-sm">
+                    <div className="absolute left-4 top-6 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-2 border-foreground bg-background text-base font-bold text-foreground sm:left-6 sm:h-14 sm:w-14 sm:text-xl">
                       {stage.id}
                     </div>
 

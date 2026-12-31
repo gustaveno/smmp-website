@@ -1,5 +1,6 @@
 'use client'
 
+import type { MouseEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
@@ -8,10 +9,14 @@ import { useIntl } from 'react-intl'
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const stages = [
+type Stage = {
+  id: string
+  image?: string // optional: stages without a photo simply render no image
+}
+
+const stages: Stage[] = [
   {
     id: '01',
-    image: '/formatio/1.jpg',
   },
   {
     id: '02',
@@ -23,7 +28,6 @@ const stages = [
   },
   {
     id: '04',
-    image: '/formatio/4.jpg',
   },
   {
     id: '05',
@@ -35,6 +39,15 @@ export default function FormatioPage() {
   const intl = useIntl()
   const params = useParams<{ locale?: string }>()
   const locale = params.locale ?? 'en'
+
+  // Smoothly scroll to the matching card in the timeline section
+  const scrollToStage = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const target = document.getElementById(`stage-${id}`)
+    if (!target) return
+    event.preventDefault()
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    window.history.replaceState(null, '', `#stage-${id}`)
+  }
 
   return (
     <main className="min-h-screen bg-background">
@@ -70,7 +83,13 @@ export default function FormatioPage() {
           {stages.map((stage) => {
             const base = `pages.formation.stages.${stage.id}`
             return (
-              <article key={stage.id} className="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-border/60 bg-background px-6 py-5 shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foreground/30 hover:shadow-xl sm:gap-6 sm:px-7 sm:py-6">
+              <a
+                key={stage.id}
+                href={`#stage-${stage.id}`}
+                onClick={(event) => scrollToStage(event, stage.id)}
+                className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+              >
+              <article className="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-border/60 bg-background px-6 py-5 shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foreground/30 hover:shadow-xl sm:gap-6 sm:px-7 sm:py-6">
                 <span className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-secondary/50 via-secondary/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <span className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-foreground transition-transform duration-500 ease-out group-hover:scale-y-100" />
                 <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-background font-serif text-xl font-medium tracking-tight text-foreground transition-all duration-500 ease-out group-hover:border-foreground group-hover:bg-foreground group-hover:text-background sm:h-14 sm:w-14 sm:text-xl">
@@ -81,6 +100,7 @@ export default function FormatioPage() {
                 </h3>
 
               </article>
+              </a>
             );
           })}
         </div>
@@ -132,37 +152,68 @@ export default function FormatioPage() {
 
       {/* Timeline — stacked cards */}
       <section className="border-y border-border/50 bg-secondary/30">
-        <div className="mx-auto max-w-3xl px-6 py-24">
-          <div className="relative">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          {/* On large screens the timeline is pushed right to leave a column for images */}
+          <div className="relative lg:ml-[24rem]">
             {/* Vertical spine */}
             <div className="absolute left-4 top-2 h-full w-0.5 bg-foreground/20 sm:left-6" />
 
             <div className="space-y-8">
               {stages.map((stage) => {
                 const base = `pages.formation.stages.${stage.id}`
+                const title = intl.formatMessage({ id: `${base}.title` })
                 return (
-                  <div key={stage.id} className="relative pl-14 sm:pl-20">
+                  <div key={stage.id} id={`stage-${stage.id}`} className="group relative scroll-mt-40 pl-14 sm:pl-20">
+                    {/* Editorial figure, left of the spine (large screens, only if an image exists) */}
+                    {stage.image && (
+                      <figure className="absolute right-full top-0 mr-8 hidden w-[22rem] lg:block">
+                        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                          <Image
+                            src={stage.image}
+                            alt={title}
+                            fill
+                            sizes="256px"
+                            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                          />
+                        </div>
+                      </figure>
+                    )}
+
                     {/* Dot on the spine */}
                     <div className="absolute left-4 top-6 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-2 border-foreground bg-background text-base font-bold text-foreground sm:left-6 sm:h-14 sm:w-14 sm:text-xl">
                       {stage.id}
                     </div>
 
                     {/* Stacked card */}
-                    <article className="group rounded-2xl border border-border/60 bg-background p-6 shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foreground/30 hover:shadow-xl sm:p-8">
-                      <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                        {intl.formatMessage({ id: `${base}.duration` })}
-                      </span>
-                      <h3 className="mt-2 text-2xl font-semibold tracking-tight">
-                        {intl.formatMessage({ id: `${base}.title` })}
-                      </h3>
-                      <p className="mt-4 text-base leading-relaxed text-foreground/85 sm:text-lg">
-                        {intl.formatMessage({ id: `${base}.description` })}
-                      </p>
+                    <article className="overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foreground/30 hover:shadow-xl">
+                      {/* Smaller screens: no room beside the spine, so the image sits on top of the card */}
+                      {stage.image && (
+                        <div className="relative aspect-[3/2] w-full overflow-hidden bg-muted lg:hidden">
+                          <Image
+                            src={stage.image}
+                            alt={title}
+                            fill
+                            sizes="(min-width: 640px) 560px, 100vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+
+                      <div className="p-6 sm:p-8">
+                        <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                          {intl.formatMessage({ id: `${base}.duration` })}
+                        </span>
+                        <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight">
+                          {title}
+                        </h3>
+                        <p className="mt-4 text-base leading-relaxed text-foreground/85 sm:text-lg">
+                          {intl.formatMessage({ id: `${base}.description` })}
+                        </p>
+                      </div>
                     </article>
                   </div>
                 )
-              }
-              )}
+              })}
             </div>
           </div>
         </div>

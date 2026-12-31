@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+import Image from 'next/image'
 import { useIntl } from 'react-intl'
 
 import {
@@ -11,13 +13,27 @@ import {
   Globe,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { WorldMap } from '@/components/common/WorldMap';
 
-const monasteries = [
+type Monastery = {
+  name: string
+  address: string
+  location: string
+  region: string
+  lon: number
+  lat: number
+  phone: string
+  email: string
+  image?: string // optional: path inside /public, omit if there is no photo
+}
+
+const monasteries: Monastery[] = [
   {
     name: 'Congrégation des Sœurs de Sainte Marie-Madeleine POSTEL',
     address: 'L’Abbaye, BP 300, 50390 Saint-Sauveur-le-Vicomte',
     location: 'St Sauveur le Vicomte, France',
+    image: '/monasteries/saint-sauveur-le-vicomte.jpg',
     region: 'Europe',
     lon: -1.45,
     lat: 49.42,
@@ -28,6 +44,7 @@ const monasteries = [
     name: 'Congregatie van de Zusters van Julie Postel',
     address: 'Veerstraat 49, 5831 JM Boxmeer',
     location: 'Boxmeer, Netherlands',
+    image: '/monasteries/boxmeer.jpg',
     region: 'Europe',
     lon: 5.94,
     lat: 51.65,
@@ -38,6 +55,7 @@ const monasteries = [
     name: 'Para Suster Santa Maria Magdalena POSTEL',
     address: 'Jl. Jayagiri 20',
     location: 'Malang, Indonesia',
+    image: '/monasteries/malang.jpg',
     region: 'Asia',
     lon: 112.63,
     lat: -7.98,
@@ -58,6 +76,7 @@ const monasteries = [
     name: 'Convento de San Antonio',
     address: '2, Via di Porta Pertusa (Angolo via Aurelia)',
     location: 'Rome, Italy',
+    image: '/monasteries/rome.jpg',
     region: 'Europe',
     lon: 12.5,
     lat: 41.9,
@@ -68,6 +87,7 @@ const monasteries = [
     name: 'Congrégation des Sœurs de Sainte Marie Madeleine Postel',
     address: 'B.P. 14383',
     location: 'Brazzaville, République du Congo',
+    image: '/monasteries/brazzaville.jpg',
     region: 'Africa',
     lon: 15.28,
     lat: -4.26,
@@ -85,6 +105,29 @@ const monasteries = [
     email: 'martinemalouata500@gmail.com',
   },
 ];
+
+function MonasteryImage({ src, name }: { src?: string; name: string }) {
+  const [failed, setFailed] = useState(false)
+
+  // No photo (or it failed to load): keep an empty column of the same size,
+  // so the text is shifted right and lines up with cards that do have a photo.
+  if (!src || failed) {
+    return <div aria-hidden="true" className="hidden sm:block sm:min-h-52 sm:w-56 sm:shrink-0 md:w-72" />
+  }
+
+  return (
+    <div className="relative aspect-video w-full overflow-hidden bg-muted sm:aspect-auto sm:min-h-52 sm:w-56 sm:shrink-0 md:w-72">
+      <Image
+        src={src}
+        alt={name}
+        fill
+        sizes="(min-width: 768px) 288px, (min-width: 640px) 224px, 100vw"
+        className="object-cover"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  )
+}
 
 export default function ContactPage() {
   const intl = useIntl()
@@ -264,48 +307,53 @@ export default function ContactPage() {
           <WorldMap locations={monasteries} />
 
           {/* Monastery contact list */}
-          <ul className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <ul className="mt-12 grid grid-cols-1 gap-5">
             {monasteries.map((monastery) => (
-              <li
-                key={`${monastery.name}-${monastery.location}`}
-                className="rounded-xl border border-border/60 bg-background p-5 shadow-sm"
-              >
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                  <Globe className="h-3.5 w-3.5" />
-                  {monastery.region}
-                </span>
-                <h3 className="mt-2 text-base font-semibold leading-snug">
-                  {monastery.name}
-                </h3>
+              <li key={`${monastery.name}-${monastery.location}`}>
+                <Card className="h-full gap-0 overflow-hidden border-border/60 bg-background py-0 shadow-sm">
+                  {/* Own flex wrapper: column on phones, row (photo left, text right) from sm up */}
+                  <div className="flex h-full flex-col sm:flex-row">
+                    <MonasteryImage src={monastery.image} name={monastery.name} />
+                    <CardContent className="flex-1 p-5 sm:p-6">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                        <Globe className="h-3.5 w-3.5" />
+                        {monastery.region}
+                      </span>
+                      <h3 className="mt-2 text-base font-semibold leading-snug">
+                        {monastery.name}
+                      </h3>
 
-                <div className="mt-4 space-y-3 text-sm text-muted-foreground">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
-                    <p className="leading-relaxed">
-                      {monastery.address}
-                      <br />
-                      {monastery.location}
-                    </p>
+                      <div className="mt-4 space-y-3 text-sm text-muted-foreground">
+                        <div className="flex items-start gap-3">
+                          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
+                          <p className="leading-relaxed">
+                            {monastery.address}
+                            <br />
+                            {monastery.location}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Phone className="h-4 w-4 shrink-0 text-foreground" />
+                          <a
+                            href={`tel:${monastery.phone.replace(/\s/g, '')}`}
+                            className="hover:text-foreground hover:underline"
+                          >
+                            {monastery.phone}
+                          </a>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Mail className="h-4 w-4 shrink-0 text-foreground" />
+                          <a
+                            href={`mailto:${monastery.email}`}
+                            className="break-all hover:text-foreground hover:underline"
+                          >
+                            {monastery.email}
+                          </a>
+                        </div>
+                      </div>
+                    </CardContent>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-4 w-4 shrink-0 text-foreground" />
-                    <a
-                      href={`tel:${monastery.phone.replace(/\s/g, '')}`}
-                      className="hover:text-foreground hover:underline"
-                    >
-                      {monastery.phone}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-foreground" />
-                    <a
-                      href={`mailto:${monastery.email}`}
-                      className="break-all hover:text-foreground hover:underline"
-                    >
-                      {monastery.email}
-                    </a>
-                  </div>
-                </div>
+                </Card>
               </li>
             ))}
           </ul>

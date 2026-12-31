@@ -15,7 +15,6 @@ type HomePageProps = {
 // Daftar gambar hero carousel — silakan ganti/tambah path sesuai file lokal Anda di folder /public
 const HERO_IMAGES = [
   { src: '/hero2.jpg', alt: 'Community gathering' },
-  { src: '/hero3.jpg', alt: 'Sisters in prayer' },
   { src: '/hero4.jpg', alt: 'Sisters international' },
   { src: '/hero5.jpg', alt: 'Sisters community' },
   { src: '/hero6.jpg', alt: 'Sisters in Congo' },
